@@ -20,7 +20,9 @@ Kết quả: 10 tracks, mỗi track có 20 frames.
 Một số số liệu đáng chú ý:
 - Track 1–6 có speed từ 0.36 đến 0.58 m/s.
 - Track 7–10 có speed từ 6.77 đến 13.36 m/s.
-- Track 3 có size_cv = 0.1111, cao hơn các track còn lại.
+- Ở lần health ban đầu, trước khi sửa nhãn, Track 3 có size_cv = 0.1111 và l_mean = 4.90 m.
+- Sau khi sửa nhãn và chạy lại health: l_mean = 4.35 m, size_cv = 0.0, median_residual_px = 2.2.
+- Các Track 1–2 và 4–10 không thay đổi.
 - Tất cả 10 tracks có max_yaw_jump_deg = 0.
 - Median residual của các track nằm trong khoảng 2.0–4.6 px.
 
@@ -32,7 +34,7 @@ Các ngưỡng đáng chú ý:
 - `calib_deg: 0.5`: phát hiện thay đổi calibration vượt 0.5 độ.
 - `calib_min_frames: 3`: yêu cầu duy trì tối thiểu 3 frames.
 - `moving_speed_ms: 1.0`: phân biệt nhóm chuyển động chậm 0.36–0.58 m/s và nhóm nhanh 6.77–13.36 m/s.
-- `size_cv: 0.05`: giữ ngưỡng mặc định; track 3 có size_cv = 0.1111 cần kiểm tra.
+- `size_cv: 0.05`: giữ ngưỡng mặc định; tại thời điểm chốt ngưỡng, Track 3 có size_cv = 0.1111 nên được đưa vào diện kiểm tra. Sau khi sửa lỗi size drift, health hiện tại có size_cv = 0.0. Không thay đổi ngưỡng đã khóa.
 - `yaw_jump_deg: 120`: giữ ngưỡng mặc định; cả 10 tracks đều có max_yaw_jump_deg = 0.
 - `v_max_car_ms: 50`: tốc độ lớn nhất quan sát được là 13.36 m/s, chưa vượt ngưỡng.
 - Các ngưỡng còn lại được giữ theo template do chưa có đủ dữ liệu để hiệu chỉnh.
