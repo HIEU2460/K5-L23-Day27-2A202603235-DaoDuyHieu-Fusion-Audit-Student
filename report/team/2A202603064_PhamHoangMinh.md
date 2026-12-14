@@ -37,7 +37,7 @@ Các ngưỡng đáng chú ý:
 - `v_max_car_ms: 50`: tốc độ lớn nhất quan sát được là 13.36 m/s, chưa vượt ngưỡng.
 - Các ngưỡng còn lại được giữ theo template do chưa có đủ dữ liệu để hiệu chỉnh.
 
-Lưu ý: thresholds.yaml hiện là đề xuất của P1, chưa xác nhận đã được nhóm khóa bằng tag `lock-d27`.
+Kết quả: bộ ngưỡng do P1 đề xuất đã được nhóm tiếp nhận và khóa tại tag `lock-d27` (commit `cb130c6`). Đã đối chiếu nội dung thresholds.yaml hiện tại với bản trong tag và xác nhận trùng khớp.
 
 ### 2.3. Flags đã kiểm tra
 
@@ -61,7 +61,7 @@ Phát hiện 2 flags:
 - Kiểm tra IoU ở cam01 và cam05 cho thấy kích thước 4.352 m phù hợp hơn ở frame 9 và 10; cam03 có calibration bất thường nên không dùng riêng camera này để kết luận.
 - Đánh giá: `correct=yes`.
 
-Hai flags đã được đánh dấu `checked=yes`, `correct=yes` trong flags_01.csv. Việc đối chiếu được thực hiện bằng dữ liệu và ảnh kiểm tra local; chưa ghi nhận xác minh trực tiếp trên giao diện CVAT.
+Hai flags đã được đánh dấu `checked=yes`, `correct=yes` trong flags_01.csv. Ở đây, `correct=yes` xác nhận flag phát hiện đúng vấn đề, không có nghĩa lỗi đã được khắc phục. Việc đối chiếu ban đầu thực hiện bằng dữ liệu và ảnh local; sau đó tiếp tục xác minh trực tiếp trên giao diện CVAT Task 47.
 
 ### 2.4. Một lần thay đổi nhận định khi có số liệu mới
 
@@ -75,12 +75,44 @@ Vì vậy, không kết luận dựa trên riêng cam03. Đây là ví dụ cho 
 - Đồng bộ: xe đỗ có thể vẫn khớp nhưng xe chạy lệch do sai khác thời điểm giữa camera và LiDAR.
 - Với sequence_01, bằng chứng nổi bật là cam03 có góc extrinsic thay đổi khoảng 0.9 độ và median residual tăng từ 2.18 px lên 19.00 px.
 
+### 2.6. Sửa lỗi size drift và xác minh trên CVAT
+
+Sau khi xác minh trực quan, kết luận Track ID 3 bị dư chiều dài cuboid, không phải kích thước thực tế của xe thay đổi:
+- Phạm vi lỗi: frames 10–19.
+- Chiều dài trước sửa: 5.440 m.
+- Chiều dài sau sửa: 4.352 m.
+- Mức sửa: đưa chiều dài về giá trị ổn định ở frames 0–9.
+- Giữ nguyên width, height, vị trí và yaw.
+- Đã cập nhật file `data/sequence_01/labels.json`.
+- Đã cập nhật trực tiếp 10 shapes tương ứng trên CVAT Task 47.
+- Đã đọc lại dữ liệu từ CVAT và xác minh đủ 10 shapes có chiều dài 4.352 m.
+- Đã kiểm tra lại trên giao diện CVAT; cuboid không còn nhô ra ngoài xe ở hai đầu.
+
+Kết luận: Flag `size_drift` của Track ID 3 là hợp lệ và đã được khắc phục. Flag `calib_step` của cam03 là vấn đề riêng, chưa được xem là đã sửa trong đợt này.
+
+### 2.7. Đối chiếu dữ liệu nguồn với CVAT Task 47
+
+Đã kiểm tra dữ liệu của Task 47 (`D27-P1-seq01-test`) qua CVAT API:
+
+- Task có 20 frames, từ frame 000000 đến 000019.
+- Metadata cho biết mỗi frame có related context và 3 related files.
+- PCD ở frame 7 và frame 8 tải từ CVAT có SHA256 khớp tuyệt đối với PCD tương ứng trong ZIP nguồn.
+- API `context_image` trả về ZIP gồm `cam01.jpg`, `cam03.jpg`, `cam05.jpg` cho các frame đã kiểm tra.
+- ZIP `context_image` của frame 7, 8 và 19 không chứa file sidecar `.jpg.json`.
+- Trong ZIP nguồn, sidecar `cam03.jpg.json` thay đổi extrinsic từ frame 7 sang frame 8 và giữ ma trận sau thay đổi đến frame 19.
+
+Kết luận: Đã xác minh PCD frame 7 và 8 trên CVAT khớp dữ liệu nguồn. Tuy nhiên, endpoint `context_image` chỉ trả về ảnh camera và không cung cấp sidecar calibration trong ZIP phản hồi. Vì vậy, chưa đủ bằng chứng để xác nhận calibration metadata đã được giữ nguyên trong CVAT; cũng không thể kết luận metadata đã bị xóa khỏi toàn bộ Task. Flag `calib_step` vẫn là phát hiện hợp lệ và chưa được khắc phục trong phạm vi công việc này.
+
 ## 3. Bằng chứng
 
 Các artifact P1 đã tạo:
 - `ket-qua/track_health_01.csv`
 - `ket-qua/thresholds.yaml`
 - `ket-qua/flags_01.csv`
+- `data/sequence_01/labels_before_fix_track3_20261214_164312.json` (bản sao lưu trước khi sửa nhãn)
+- `ket-qua/cvat_task47_before_track3_fix_20261214_164746.json` (bản sao lưu annotation CVAT trước khi cập nhật)
+- Đối chiếu PCD frame 7 và 8 bằng SHA256 giữa CVAT Task 47 và `../d27-cvat/seq01-test.zip`.
+- Đối chiếu ZIP `context_image` của CVAT ở frame 7, 8 và 19 với sidecar calibration trong ZIP nguồn.
 
 Kết quả checker: 2 flags trên sequence_01; cả hai đã được đánh dấu `checked=yes`, `correct=yes`.
 
