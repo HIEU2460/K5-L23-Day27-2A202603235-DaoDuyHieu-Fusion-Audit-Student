@@ -9,7 +9,7 @@
 
 ## Thành viên
 
-Nhóm hiện có 3 thành viên theo phân công; cần coach xác nhận ngoại lệ so với yêu cầu 4–5 người. Dùng cột `Bí danh` khi ghi `reviewer` trong `ket-qua/audit_log.csv`.
+Nhóm hiện có 3 thành viên theo phân công; coach đã xác nhận ngoại lệ so với yêu cầu 4–5 người. Dùng cột `Bí danh` khi ghi `reviewer` trong `ket-qua/audit_log.csv`.
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
