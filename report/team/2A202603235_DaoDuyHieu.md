@@ -4,7 +4,7 @@
 
 - Họ tên: Đào Duy Hiếu
 - MSSV: 2A202603235
-- Email: Chưa cung cấp
+- Email: Duyh2934@gmail.com
 - Bí danh & vai trò trong nhóm: P3 — trưởng nhật ký, QC, tích hợp và holdout
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể

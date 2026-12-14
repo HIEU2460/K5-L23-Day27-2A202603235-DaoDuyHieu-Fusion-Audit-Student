@@ -4,7 +4,7 @@
 
 - Họ tên: Phạm Hoàng Minh
 - MSSV: 2A202603064
-- Email: Chưa bổ sung
+- Email: Hoangminhk20hubt@gmail.com
 - Bí danh & vai trò trong nhóm: P1 — Trưởng guideline
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể

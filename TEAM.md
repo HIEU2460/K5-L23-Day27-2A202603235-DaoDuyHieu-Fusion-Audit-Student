@@ -13,9 +13,9 @@ Nhóm hiện có 3 thành viên theo phân công; coach đã xác nhận ngoại
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | Phạm Hoàng Minh | 2A202603064 | Chưa cung cấp | P1 | Trưởng guideline, chốt ngưỡng `thresholds.yaml` |
+|   1 | Phạm Hoàng Minh | 2A202603064 | Hoangminhk20hubt@gmail.com | P1 | Trưởng guideline, chốt ngưỡng `thresholds.yaml` |
 |   2 | Phạm Vũ Tùng Dương | 2A202603319 | markettb89@gmail.com | P2 | Chạy checker, phụ trách sequence 02–03 |
-|   3 | Đào Duy Hiếu | 2A202603235 | Chưa cung cấp | P3 | Trưởng nhật ký, QC, tích hợp và holdout |
+|   3 | Đào Duy Hiếu | 2A202603235 | Duyh2934@gmail.com | P3 | Trưởng nhật ký, QC, tích hợp và holdout |
 
 *(Nếu coach yêu cầu đủ 4–5 người, bổ sung thành viên thật trước khi khóa bài.)*
 
