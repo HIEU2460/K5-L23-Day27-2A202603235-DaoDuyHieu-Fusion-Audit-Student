@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng của nhóm. Mỗi dòng một lý do lấy từ track_health_0N.csv.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: giữ mặc định 3 frame liên tiếp để tránh cờ đơn lẻ.
+moving_px: 6.0          # lý do: giữ mặc định 6 px; health CSV chưa có residual moving/parked để hiệu chỉnh.
+moving_speed_ms: 1.0    # lý do: dữ liệu tách rõ nhóm 0.36–0.58 m/s và 6.77–13.36 m/s.
+size_cv: 0.05           # lý do: giữ ngưỡng mặc định; track 3 có size_cv 0.1111 cần được kiểm tra.
+yaw_jump_deg: 120       # lý do: cả 10 track đều có max_yaw_jump_deg bằng 0.
+v_max_car_ms: 50        # lý do: tốc độ lớn nhất quan sát được là 13.36 m/s, chưa vượt ngưỡng.
+no_support_frames: 3    # lý do: giữ mặc định 3 frame; health CSV không có thống kê điểm hỗ trợ LiDAR.
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
