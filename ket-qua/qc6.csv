@@ -1,0 +1,4 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_04,cam01,,chua_kiem,2,0,LBL,Hold,Đã xác nhận 2 cờ trên sequence 04; cần đối chiếu overlay CVAT và quyết định xử lý track 5/90.
+sequence_04,cam03,,chua_kiem,2,0,LBL,Hold,Đã xác nhận 2 cờ trên sequence 04; cần đối chiếu overlay CVAT và quyết định xử lý track 5/90.
+sequence_04,cam05,,chua_kiem,2,0,LBL,Hold,Đã xác nhận 2 cờ trên sequence 04; cần đối chiếu overlay CVAT và quyết định xử lý track 5/90.

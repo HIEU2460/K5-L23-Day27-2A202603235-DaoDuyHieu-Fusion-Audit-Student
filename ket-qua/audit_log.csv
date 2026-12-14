@@ -1,0 +1,9 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_04,0,5,cam01,P3,size_plausible,"track 5: l=9.50 m vượt khoảng xe [3.0, 6.0], kéo dài frame 0-19; cờ đúng, nghi lỗi LBL"
+sequence_04,4,90,cam01,P3,no_support,"track 90: dưới 10 điểm LiDAR trong đoạn frame 4-11; cờ đúng, nghi box ma MDL; cần đối chiếu overlay CVAT"
+sequence_01,8,1,cam03,P1,calib_step,"cam03: residual tăng lên khoảng 19.00 px từ frame 8; cờ 1.10 deg đúng, nghi SNS"
+sequence_01,10,3,cam01,P1,size_drift,"track 3: chiều dài tăng 25% từ frame 10; cờ đúng, nghi lỗi LBL"
+sequence_03,0,7,cam05,P2,moving_only,"cam05: moving-static 9.7 px ở frame 0; xe chạy lệch hơn xe đỗ, cờ đúng, nghi SNS/PRC"
+sequence_03,6,2,cam05,P2,yaw_flip,"track 2: yaw đổi -180 độ sang 0 độ giữa frame 5-6; cờ đúng, nghi lỗi LBL"
+sequence_03,11,4,cam05,P2,implied_speed,"track 4: dịch khoảng 8.44 m trong 0.1 s, tương đương 84 m/s; cờ đúng, nghi ID/track LBL"
+sequence_03,11,6,cam05,P2,implied_speed,"track 6: dịch khoảng 8.44 m trong 0.1 s, tương đương 84 m/s; cờ đúng, nghi ID/track LBL"
